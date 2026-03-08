@@ -1,0 +1,32 @@
+<template>
+    <lightning-card title="Continuation vs Synchronous Callouts" icon-name="custom:custom63">
+        <div class="slds-m-around_medium">
+            <p class="slds-m-bottom_medium">
+                <strong>Instructions:</strong> Open your browser's Developer Console. Click a button to fire 15
+                concurrent requests to a server that takes 20 seconds to respond.
+            </p>
+
+            <lightning-layout>
+                <lightning-layout-item padding="around-small" size="6">
+                    <lightning-button variant="destructive" label="Crash Server (15 Sync Calls)"
+                        onclick={testSynchronous}></lightning-button>
+                    <div class="slds-m-top_medium">
+                        <template for:each={syncResults} for:item="res">
+                            <p key={res} class="slds-truncate">{res}</p>
+                        </template>
+                    </div>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="6">
+                    <lightning-button variant="brand" label="Safe Test (15 Continuation Calls)"
+                        onclick={testContinuation}></lightning-button>
+                    <div class="slds-m-top_medium">
+                        <template for:each={asyncResults} for:item="res">
+                            <p key={res} class="slds-truncate">{res}</p>
+                        </template>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </lightning-card>
+</template>
